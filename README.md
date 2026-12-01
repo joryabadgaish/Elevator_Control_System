@@ -1,3 +1,4 @@
+
 # Elevator Control System
 
 CSC 404 - Language Theory and Finite Automata
@@ -6,63 +7,117 @@ CSC 404 - Language Theory and Finite Automata
 
 This project implements a lexical analyzer and a syntax analyzer for a simplified elevator control system using ANTLR v4 and Python.
 
+The system reads an input file, generates tokens, validates the sequence according to the defined grammar, and generates a parse tree for accepted inputs.
+
 ## Requirements
 
 - Python 3.12
-- Java
+- Java JDK 17
 - PyCharm
-- ANTLR v4 plugin
+- ANTLR v4 Grammar Plugin
 - ANTLR 4.13.2
 
 ## Installation
 
-Install the required Python package using:
+Install the required Python package:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Team Responsibilities
+## Language Alphabet
 
-- Student 1: Lexer and environment setup
-- Student 2: Parser and parse tree
-- Student 3: Integration and validation
+| Symbol | Token |
+|--------|-------|
+| c | CALL |
+| o | OPEN |
+| s1 | FLOOR_1 |
+| s2 | FLOOR_2 |
+| s3 | FLOOR_3 |
+| d | CLOSE |
+| m | MOVE |
+| a | ARRIVE |
+| x | EXIT |
+| b | OBSTRUCTION |
+| v | CLEAR |
+| t | EMERGENCY |
+| z | RESET |
 
-## Lexer Implementation
+The combined grammar is defined in `Elevator.g4`, with `trip` as the start rule.
 
-The lexer is implemented using ANTLR 4.13.2. It recognizes
-the 13 symbols defined in our elevator control system
-and ignores whitespace.
+## Running the System
 
-The lexer converts input symbols into tokens that will
-be used by the parser.
+Run:
 
-## Lexer Testing
+```bash
+python main.py
+```
 
-The lexer was tested using the following cases:
+Enter the path of a UTF-8 text file containing an elevator operation sequence.
 
-- Normal trip
-- Two destinations
-- Door obstruction
-- Emergency stop
-- Repeated obstruction
-- Repeated emergency
-- Invalid character
+Example:
 
-All tests produced the expected results. Valid symbols
-were recognized correctly, and invalid characters
-produced a token recognition error.
+```text
+test_cases/valid_single_destination.txt
+```
 
-The parser will check whether the sequence of tokens
-follows the grammar rules.
+The system displays the generated tokens, acceptance or rejection result, and textual parse tree for valid inputs. Invalid inputs are rejected with the corresponding error message.
 
-## Running the Lexer Test
+New input files can also be created and tested without modifying the source code.
 
-Run the following command:
+## Input Examples
+
+Valid sequence:
+
+```text
+c o s2 v d m a o x
+```
+
+Invalid sequence:
+
+```text
+c o s2 m a o x
+```
+
+## Graphical Parse Tree
+
+To visualize the parse tree in PyCharm:
+
+1. Open `Elevator.g4`.
+2. Right-click the `trip` rule.
+3. Select `Test Rule trip`.
+4. Enter a sequence or select an input file in ANTLR Preview.
+5. View the graphical parse tree.
+
+## Testing
+
+Run the following commands:
 
 ```bash
 python test_lexer.py
+python test_parser_student2.py
+python test_integration.py
 ```
 
-Make sure the required Python package is installed
-before running the test.
+| Testing Level | Passed | Failed |
+|---------------|--------|--------|
+| Lexer | 7/7 | 0 |
+| Parser | 17/17 | 0 |
+| Integration | 19/19 | 0 |
+| Total | 43/43 | 0 |
+
+All tests produced the expected results. Graphical parse tree visualization was also verified.
+
+## Project Structure
+
+- `Elevator.g4`: Combined lexer and parser grammar.
+- `generated/`: ANTLR-generated files.
+- `main.py`: Main integration program.
+- `test_cases/`: Input test files.
+- `test_lexer.py`: Lexer testing.
+- `test_parser_student2.py`: Parser testing.
+- `test_integration.py`: Automated integration testing.
+- `requirements.txt`: Python dependencies.
+
+
+
