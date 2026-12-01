@@ -1,5 +1,5 @@
 from antlr4 import InputStream, CommonTokenStream, Token
-from ElevatorLexer import ElevatorLexer
+from generated.ElevatorLexer import ElevatorLexer
 
 test_cases = {
     "Normal trip": "c o s2 v d m a o x",
